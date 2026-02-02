@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>It's For You - Now Smile!</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  font-family:'Comic Neue',cursive;
+  background:linear-gradient(135deg,#ffecd2,#fcb69f);
+  margin:0;
+  padding:20px;
+  text-align:center;
+  overflow-x:hidden;
+  transition: background 1s ease;
+}
+
+/* Titles */
+h1{
+  font-family:'Luckiest Guy';
+  color:#ff6f61;
+  text-shadow:2px 2px #ff1493;
+  animation:bounce 2s infinite;
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-20px);}
+}
+
+/* Sections */
+.section{display:none;}
+.section.active{display:block;}
+
+.container{
+  max-width:900px;
+  margin:auto;
+  background:rgba(255,255,255,0.85);
+  padding:20px;
+  border-radius:15px;
+  border:5px dashed #ff6f61;
+  box-shadow:0 8px 16px rgba(0,0,0,0.2);
+}
+
+/* Buttons */
+.button{
+  padding:14px 25px;
+  border:none;
+  background:#ff6f61;
+  color:white;
+  border-radius:10px;
+  font-family:'Luckiest Guy';
+  cursor:pointer;
+  margin:10px;
+  animation:float 2s infinite;
+}
+.button:hover{
+  background:#ff1493;
+  transform:scale(1.1);
+}
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+  100%{transform:translateY(0);}
+}
+
+/* Gift Cards */
+.gift-options{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+}
+.gift-option{
+  background:white;
+  padding:15px;
+  border-radius:15px;
+  border:3px dashed #ff6f61;
+  width:240px;
+}
+
+/* Hamster */
+.hamster{
+  border-radius:50%;
+  border:5px solid #ff6f61;
+  animation:hamsterDance 3s infinite;
+}
+@keyframes hamsterDance{
+  0%{transform:scale(1) rotate(0);}
+  50%{transform:scale(1.1) rotate(10deg);}
+  100%{transform:scale(1) rotate(0);}
+}
+
+/* Footer */
+.footer{
+  margin-top:20px;
+  font-size:14px;
+  color:#ff6f61;
+  font-weight:bold;
+}
+
+/* Cute Message Animation */
+#cuteText{
+  font-size:20px;
+  opacity:0;
+  transform:scale(0.8);
+  animation:appear 1s forwards;
+}
+@keyframes appear{
+  0%{opacity:0; transform:scale(0.8);}
+  50%{opacity:1; transform:scale(1.2);}
+  100%{opacity:1; transform:scale(1);}
+}
+
+/* Hearts */
+.heart{
+  position:absolute;
+  font-size:20px;
+  color:#ff1493;
+  animation:floatHeart 3s linear forwards;
+  pointer-events:none;
+}
+@keyframes floatHeart{
+  0%{opacity:1; transform:translateY(0) scale(1);}
+  100%{opacity:0; transform:translateY(-150px) scale(1.5);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" autoplay loop>
+<source src="./music/ahatamatarmusic.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+<!-- Footer -->
+<div class="footer">
+Made by Houssem 💫
+</div>
+
+<!-- SECTION 0 INTRO -->
+<div id="intro" class="section active">
+  <h1>Hey!!!</h1>
+  <img src="./img/ahatamatar.gif" width="200">
+  <p>Have you slept well?</p>
+
+  <button class="button" onclick="showSection('sleepQ')">Yes</button>
+  <button class="button" onclick="showSection('sleepQ')">No</button>
+
+  <br><br>
+  <img src="./img/hamster.jpg" height="100" class="hamster">
+
+  <br><br>
+  <button class="button" onclick="playMusic()">Play Music 🎵</button>
+</div>
+
+<!-- SECTION 1 SLEEP QUESTION -->
+<div id="sleepQ" class="section">
+  <h1>Really?</h1>
+  <img src="./img/sleep.webp" width="200">
+  <p>Do you look like this while sleeping?</p>
+
+  <button class="button" id="yesBtn" onclick="answerYes()">Yes</button>
+  <button class="button" id="noBtn" onclick="answerNo()">No 😎</button>
+</div>
+
+<!-- SECTION 2 GIFTS -->
+<div id="gifts" class="section">
+  <h1>Choose Your Gift</h1>
+  <div class="gift-options">
+    <div class="gift-option">
+      <img src="./img/gift1.webp" height="180">
+      <h2>Gift 1</h2>
+      <button class="button" onclick="selectGift('gift1')">Choose</button>
+    </div>
+    <div class="gift-option">
+      <img src="./img/gift2.png" height="180">
+      <h2>Gift 2</h2>
+      <button class="button" onclick="selectGift('gift2')">Choose</button>
+    </div>
+    <div class="gift-option">
+      <img src="./img/gift2.png" height="180">
+      <h2>Custom Gift</h2>
+      <button class="button" onclick="selectGift('custom')">Choose</button>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3 GIFT MESSAGE -->
+<div id="giftMessage" class="section">
+  <h1>For You 💝</h1>
+  <p id="cuteText"></p>
+</div>
+
+</div>
+
+<script>
+let yesSize=16;
+let noSize=16;
+
+function showSection(id){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function playMusic(){
+  document.getElementById("music").play();
+}
+
+function answerYes(){
+  showSection("gifts");
+}
+
+function answerNo(){
+  yesSize+=2;
+  noSize+=2;
+  yesBtn.style.fontSize=yesSize+"px";
+  noBtn.style.fontSize=noSize+"px";
+}
+
+// Function to generate floating hearts
+function createHeart(){
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerText = '💖';
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  document.body.appendChild(heart);
+  setTimeout(()=> heart.remove(), 3000);
+}
+
+// selectGift with cute message + hearts + background change
+function selectGift(type){
+  let message="";
+  if(type==="gift1"){
+    message="You chose Gift 1 🧸 — Soft, warm and comforting… just like the way you make people feel. I hope this makes you smile today 💕";
+    document.body.style.background = "linear-gradient(135deg,#ffb3c1,#ffd6a5)";
+  }
+  else if(type==="gift2"){
+    message="You chose Gift 2 🌸 — Simple, pretty, and full of good vibes… kinda like your energy. Keep shining okay? ✨";
+    document.body.style.background = "linear-gradient(135deg,#a0c4ff,#bdb2ff)";
+  }
+  else if(type==="custom"){
+    message="Custom gift 😌 — Because you deserve something made just for you. Unique, special, and one of a kind 💫";
+    document.body.style.background = "linear-gradient(135deg,#fdffb6,#caffbf)";
+  }
+
+  document.getElementById("cuteText").innerText = message;
+  showSection("giftMessage");
+
+  // Create multiple floating hearts
+  for(let i=0;i<10;i++){
+    setTimeout(createHeart, i*200);
+  }
+}
+</script>
+
+</body>
+</html>
